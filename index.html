@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURA BK Lengkap — 1 Aplikasi 2 Fungsi (Siswa & Konselor)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-2: #1b2438;
+      --bg-glass: rgba(17, 24, 39, 0.88);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.5);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-dim: #64748b;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #8b5cf6;
+      --grad-primary: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
+      --grad-counselor: linear-gradient(135deg, #4f46e5 0%, #0ea5e9 100%);
+      --grad-sos: linear-gradient(135deg, #f59e0b 0%, #f43f5e 100%);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.13) 0%, transparent 35%),
+        radial-gradient(circle at 52% 90%, rgba(139, 92, 246, 0.11) 0%, transparent 42%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Gateway */
+    .gateway-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .gateway-card {
+      max-width: 940px;
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glow);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .role-pick-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .role-pick-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .role-portal {
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .role-portal:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: none;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .app-shell.active { display: block; }
+
+    @media (min-width: 980px) {
+      body { padding-bottom: 24px; }
+      .app-shell {
+        display: none;
+        grid-template-columns: 270px 1fr;
+        gap: 20px;
+        padding: 20px;
+      }
+      .app-shell.active { display: grid; }
+    }
+
+    .sidebar { display: none; }
+
+    @media (min-width: 980px) {
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: var(--bg-glass);
+        backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 20px 14px;
+        position: sticky;
+        top: 20px;
+        height: calc(100vh - 40px);
+        box-shadow: var(--shadow);
+        overflow-y: auto;
+      }
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--grad-primary);
+      display: grid;
+      place-items: center;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 14px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-sub);
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
+    .nav-btn.active { background: rgba(56, 189, 248, 0.15); border-color: var(--border-glow); color: #fff; }
+
+    .mobile-dock {
+      position: fixed;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(17, 24, 39, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      z-index: 80;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+    }
+
+    @media (min-width: 980px) { .mobile-dock { display: none; } }
+
+    .dock-item {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 12px;
+      font-size: 0.63rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dock-item.active { color: var(--cyan); background: rgba(56, 189, 248, 0.14); }
+
+    .topbar {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .grid-12 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 768px) {
+      .grid-12 { grid-template-columns: repeat(12, 1fr); }
+      .c12 { grid-column: span 12; }
+      .c8 { grid-column: span 8; }
+      .c7 { grid-column: span 7; }
+      .c6 { grid-column: span 6; }
+      .c5 { grid-column: span 5; }
+      .c4 { grid-column: span 4; }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-hero-student {
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .card-hero-counselor {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      border-color: rgba(139, 92, 246, 0.42);
+    }
+
+    .card-title { font-size: 1.06rem; font-weight: 700; }
+    .card-sub { font-size: 0.82rem; color: var(--text-sub); margin-top: 2px; }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (min-width: 640px) { .kpi-row { grid-template-columns: repeat(4, 1fr); } }
+
+    .kpi-box {
+      background: rgba(9, 13, 22, 0.58);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+    .kpi-box small { font-size: 0.69rem; color: var(--text-sub); font-weight: 700; text-transform: uppercase; }
+    .kpi-box .val { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 800; margin-top: 3px; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .row-2 { grid-template-columns: 1fr 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.78rem; font-weight: 700; color: var(--text-sub); }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+    textarea { min-height: 80px; resize: vertical; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.14s ease, filter 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:hover { filter: brightness(1.06); }
+
+    .btn-primary { background: var(--grad-primary); color: #fff; }
+    .btn-counselor { background: var(--grad-counselor); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+    .btn-sos { background: var(--grad-sos); color: #fff; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.07); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+    .b-cyan { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .b-emerald { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .b-violet { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
+    .b-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .b-rose { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+
+    .item-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .trio-result {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background: rgba(9, 13, 22, 0.76);
+      border: 1px solid var(--border-glow);
+    }
+    .trio-result.show { display: block; }
+
+    .trio-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    @media (min-width: 840px) { .trio-cols { grid-template-columns: repeat(3, 1fr); } }
+
+    .trio-box {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.83rem;
+    }
+    .trio-box h4 { color: var(--cyan); font-size: 0.9rem; margin-bottom: 6px; }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mood-btn {
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-sub);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .mood-btn span { display: block; font-size: 1.35rem; margin-bottom: 3px; }
+    .mood-btn.active { border-color: var(--cyan); background: rgba(56, 189, 248, 0.16); color: #fff; }
+
+    .q-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .q-opts { display: grid; grid-template-columns: 1fr; gap: 7px; margin-top: 8px; }
+    @media (min-width: 680px) { .q-opts { grid-template-columns: 1fr 1fr; } }
+
+    .q-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(9, 13, 22, 0.55);
+      border: 1px solid var(--border);
+      font-size: 0.81rem;
+      cursor: pointer;
+    }
+    .q-opt input { width: auto; accent-color: var(--emerald); }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .pill-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill-btn.active { background: var(--grad-primary); color: #fff; border-color: transparent; }
+
+    .svc-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+
+    .svc-item {
+      background: var(--bg-surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .svc-item:hover { border-color: var(--cyan); }
+    .svc-item.selected { border-color: var(--emerald); background: rgba(16, 185, 129, 0.12); }
+
+    .rpl-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .rpl-grid { grid-template-columns: 1fr 1fr; } }
+
+    .rpl-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cyan);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rpl-card.done { border-left-color: var(--emerald); opacity: 0.85; }
+
+    .rpl-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: 700; font-size: 0.9rem; }
+    .rpl-check input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--emerald); }
+
+    .sos-box {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1.5px solid rgba(244, 63, 94, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: #0f172a;
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0 !important; }
+      .gateway-screen, .sidebar, .mobile-dock, .topbar-actions, button, .toast { display: none !important; }
+      .app-shell { display: block !important; }
+      .card, .item-card, .trio-box, .rpl-card { background: #fff !important; color: #000 !important; border: 1px solid #ccc !important; box-shadow: none !important; }
+      .panel { display: block !important; margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <!-- 1 APK - 2 FUNGSI PORTAL GATEWAY -->
+  <section class="gateway-screen" id="gatewayScreen">
+    <div class="gateway-card">
+      <div class="item-head">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="brand-badge">AURA</div>
+          <div>
+            <h1 style="font-size: 1.48rem;">AURA BK Lengkap — 1 Aplikasi, 2 Fungsi Terhubung</h1>
+            <p class="card-sub">Dilengkapi data mahasiswa/siswa, <strong>RPL (Rencana Pelaksanaan Layanan BK)</strong>, Tes RIASEC 18 soal, Direktori Karier & Kampus, SOS Darurat, serta koneksi WhatsApp.</p>
+          </div>
+        </div>
+        <span class="badge b-emerald">● Lengkap + Data Awal Siap Pakai</span>
+      </div>
+
+      <div class="role-pick-grid">
+        <div class="role-portal">
+          <div>
+            <span class="badge b-emerald">FUNGSI 1 • MODE SISWA / MAHASISWA</span>
+            <h2 style="font-size: 1.2rem; margin-top: 10px;">Portal Siswa & Pengembangan Diri</h2>
+            <p class="card-sub" style="margin-top: 6px;">
+              Beranda + SOS Darurat, Analisis Masalah & Pengajuan Layanan, Tes Minat Bakat RIASEC (18 Soal), Direktori Karier/Jurusan, serta Backup JSON.
+            </p>
+            <div style="margin-top: 12px; font-size: 0.8rem; color: #6ee7b7;">
+              ✓ Kiriman siswa langsung masuk ke Dashboard Konselor<br>
+              ✓ Tombol langsung chat WhatsApp ke nomor Konselor
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" onclick="enterRole('student')">
+            🎓 Masuk sebagai Siswa / Mahasiswa
+          </button>
+        </div>
+
+        <div class="role-portal">
+          <div>
+            <span class="badge b-violet">FUNGSI 2 • MODE KONSELOR / DOSEN</span>
+            <h2 style="font-size: 1.2rem; margin-top: 10px;">Dashboard Konselor, RPL & Data Mahasiswa</h2>
+            <p class="card-sub" style="margin-top: 6px;">
+              Pantau kasus masuk & ubah status/catatan, kelola <strong>RPL (Rencana Pelaksanaan Layanan)</strong>, lihat rekap profil & tes RIASEC mahasiswa/siswa, dan balas WA.
+            </p>
+            <div style="margin-top: 12px; font-size: 0.8rem; color: #c4b5fd;">
+              ✓ Sudah terisi contoh data mahasiswa, RPL & kasus awal<br>
+              ✓ Tombol langsung balas WA ke nomor HP mahasiswa/siswa
+            </div>
+          </div>
+          <button class="btn btn-counselor" style="width: 100%;" onclick="enterRole('counselor')">
+            🩺 Masuk sebagai Konselor / Dosen
+          </button>
+        </div>
+      </div>
+
+      <div class="item-card" style="margin-top: 18px;">
+        <div class="row-2">
+          <div class="field">
+            <label for="cfgCounselorName">Nama Konselor / Dosen Pembimbing</label>
+            <input type="text" id="cfgCounselorName" />
+          </div>
+          <div class="field">
+            <label for="cfgCounselorWa">Nomor WhatsApp Konselor (Format 628...)</label>
+            <input type="text" id="cfgCounselorWa" />
+          </div>
+        </div>
+        <div class="item-head" style="margin-top: 6px;">
+          <span style="font-size: 0.78rem; color: var(--text-sub);">Nomor WA Konselor dipakai otomatis saat siswa menekan tombol Hubungi WA Konselor.</span>
+          <button class="btn btn-ghost" style="padding: 7px 12px; font-size: 0.78rem;" onclick="saveCounselorConfig()">💾 Simpan Kontak WA Konselor</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-box">
+          <div class="brand-badge">AURA</div>
+          <div>
+            <strong style="display:block; font-family:'Outfit',sans-serif;">AURA BK LENGKAP</strong>
+            <span style="font-size:0.73rem; color:var(--cyan); font-weight:700;" id="sideRoleTag">Mode Aktif</span>
+          </div>
+        </div>
+        <nav class="nav-list" id="sideNav"></nav>
+      </div>
+
+      <div class="item-card" style="padding: 12px;">
+        <div style="font-size: 0.74rem; color: var(--text-sub);">1 APK • 2 Fungsi Terhubung</div>
+        <button class="btn btn-ghost" style="width: 100%; margin-top: 8px; padding: 8px;" onclick="switchToGateway()">
+          🔀 Ganti Fungsi (Siswa / Konselor)
+        </button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <div style="font-weight: 800; font-size: 0.98rem;" id="topTitle">Portal BK</div>
+          <div style="font-size: 0.77rem; color: var(--text-sub);" id="topSub">Sinkronisasi data siswa/mahasiswa & konselor aktif</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" onclick="switchToGateway()">🔀 Ganti Fungsi</button>
+          <a class="btn btn-wa" id="topWaBtn" href="#" target="_blank" rel="noopener">💬 Chat WA Konselor</a>
+          <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak PDF</button>
+        </div>
+      </header>
+
+      <!-- ================= FUNGSI SISWA / MAHASISWA ================= -->
+      <section class="panel" id="panel-s-home">
+        <div class="grid-12">
+          <div class="card card-hero-student c12">
+            <span class="badge b-emerald">🎓 FUNGSI SISWA / MAHASISWA • TERHUBUNG KE KONSELOR</span>
+            <h1 style="font-size: 1.48rem; margin-top: 8px;">Halo, Kenali Bakatmu & Sampaikan Kebutuhanmu ke Konselor</h1>
+            <p class="card-sub" style="margin-top: 5px; max-width: 700px;">
+              Isi identitas & nomor WA-mu, kerjakan Tes RIASEC 18 soal, ajukan konseling/bimbingan, atau gunakan kanal darurat SOS. Semua terkoneksi dengan <strong>Fungsi Konselor</strong> di aplikasi ini.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+              <button class="btn btn-primary" onclick="goPanel('s-analyze')">🧠 Analisis & Ajukan Layanan</button>
+              <button class="btn btn-ghost" onclick="goPanel('s-riasec')">🧭 Tes RIASEC (18 Soal)</button>
+              <button class="btn btn-ghost" onclick="goPanel('s-career')">🎓 Karier & Jurusan</button>
+              <a class="btn btn-wa" id="heroWaCounselor" href="#" target="_blank" rel="noopener">💬 Chat WA Konselor</a>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-box"><small>Kode RIASEC</small><div class="val" id="sKpiRiasec">-</div></div>
+              <div class="kpi-box"><small>Laporan Terkirim</small><div class="val" id="sKpiSent">0</div></div>
+              <div class="kpi-box"><small>Jadwal / Layanan BK</small><div class="val" id="sKpiBooking">0</div></div>
+              <div class="kpi-box"><small>Konselor Aktif</small><div class="val" style="font-size:1rem; color:#6ee7b7;" id="sKpiCounselor">-</div></div>
+            </div>
+          </div>
+
+          <div class="card c7">
+            <div class="card-title" style="margin-bottom: 10px;">Identitas & Nomor WhatsApp Siswa / Mahasiswa</div>
+            <div class="row-2">
+              <div class="field">
+                <label for="stName">Nama Lengkap</label>
+                <input type="text" id="stName" placeholder="Contoh: Gadis Sihol Marito" />
+              </div>
+              <div class="field">
+                <label for="stWa">Nomor WhatsApp (628...)</label>
+                <input type="text" id="stWa" placeholder="Contoh: 6285212345678" />
+              </div>
+            </div>
+            <div class="row-2" style="margin-top: 10px;">
+              <div class="field">
+                <label for="stClass">Kelas / Prodi & Semester</label>
+                <input type="text" id="stClass" placeholder="Contoh: Pend. Informatika III B / NPM 25150050" />
+              </div>
+              <div class="field">
+                <label for="stGoal">Target / Harapan Bimbingan</label>
+                <input type="text" id="stGoal" placeholder="Contoh: Perencanaan akademik, minat bakat & karier" />
+              </div>
+            </div>
+            <div style="margin-top: 12px;">
+              <button class="btn btn-primary" onclick="saveStudentIdentity()">💾 Simpan Profil</button>
+            </div>
+          </div>
+
+          <div class="card c5">
+            <div class="sos-box">
+              <div class="item-head">
+                <strong style="color:#fda4af;">🚨 Kanal Bantuan Cepat (SOS)</strong>
+                <span class="badge b-rose">Prioritas</span>
+              </div>
+              <p class="card-sub" style="margin-top: 6px; color:#fecdd3;">
+                Jika sedang mengalami tekanan berat, kecemasan mendesak, atau situasi darurat, segera hubungi konselor melalui WhatsApp atau kirim pesan prioritas.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top: 12px;">
+                <a class="btn btn-sos" id="sosWaBtn" href="#" target="_blank" rel="noopener">📞 WA Darurat Konselor</a>
+                <button class="btn btn-ghost" onclick="sendPrioritySosCase()">⚡ Kirim SOS ke Dashboard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-analyze">
+        <div class="card">
+          <div class="card-title">🧠 Analisis Masalah, Pemilihan Layanan BK & Kirim ke Konselor</div>
+          <div class="card-sub" style="margin-bottom: 12px;">Pilih mood, bidang masalah, dan jenis layanan BK. Hasil analisis tiga kolom tampil langsung dan laporan otomatis masuk ke dashboard Konselor.</div>
+
+          <div class="mood-grid">
+            <button type="button" class="mood-btn" onclick="chooseMood(this, 'Semangat')"><span>🔥</span>Semangat</button>
+            <button type="button" class="mood-btn active" onclick="chooseMood(this, 'Tenang')"><span>🌿</span>Tenang</button>
+            <button type="button" class="mood-btn" onclick="chooseMood(this, 'Lelah')"><span>😮‍💨</span>Lelah</button>
+            <button type="button" class="mood-btn" onclick="chooseMood(this, 'Cemas')"><span>😟</span>Cemas</button>
+            <button type="button" class="mood-btn" onclick="chooseMood(this, 'Tertekan')"><span>😣</span>Tertekan</button>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="stCategory">Bidang Masalah / Topik</label>
+              <select id="stCategory">
+                <option value="Karier & Pemilihan Jurusan">Karier & Pemilihan Jurusan</option>
+                <option value="Akademik, Tugas & Ujian">Akademik, Tugas & Ujian</option>
+                <option value="Relasi Pertemanan & Sosial">Relasi Pertemanan & Sosial</option>
+                <option value="Keluarga & Lingkungan Rumah">Keluarga & Lingkungan Rumah</option>
+                <option value="Kepercayaan Diri & Emosi">Kepercayaan Diri & Emosi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="stService">Layanan BK yang Dipilih</label>
+              <select id="stService">
+                <option value="Konseling Individual">Konseling Individual</option>
+                <option value="Bimbingan Karier & Minat Bakat">Bimbingan Karier & Minat Bakat</option>
+                <option value="Bimbingan Belajar / Akademik">Bimbingan Belajar / Akademik</option>
+                <option value="Bimbingan Kelompok & Sosial">Bimbingan Kelompok & Sosial</option>
+                <option value="Layanan Informasi & Penempatan">Layanan Informasi & Penempatan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 10px;">
+            <label for="stStory">Cerita / Permasalahan / Rencana Jadwal</label>
+            <textarea id="stStory" placeholder="Tuliskan hal yang sedang kamu rasakan atau ingin kamu diskusikan dengan konselor..."></textarea>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+            <button class="btn btn-primary" onclick="runAndSendToCounselor()">📤 Analisis & Kirim ke Konselor</button>
+            <a class="btn btn-wa" id="formWaCounselor" href="#" target="_blank" rel="noopener">💬 Kirim Ringkasan ke WA Konselor</a>
+          </div>
+
+          <div class="trio-result" id="studentTrioBox">
+            <div class="item-head">
+              <strong id="trioHeadTitle">Hasil Analisis Terpadu</strong>
+              <span class="badge b-emerald">Terkirim ke Konselor</span>
+            </div>
+            <div class="trio-cols">
+              <div class="trio-box">
+                <h4>💡 Solusi Awal & Langkah Praktis</h4>
+                <ul id="trioSolList" style="padding-left:16px;"></ul>
+              </div>
+              <div class="trio-box">
+                <h4>🧭 Minat & Bakat (RIASEC)</h4>
+                <div id="trioRiasecBox"></div>
+              </div>
+              <div class="trio-box">
+                <h4>🤝 Layanan & Koneksi WA</h4>
+                <div id="trioServiceBox"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 16px;">
+          <div class="card-title" style="margin-bottom: 10px;">Riwayat Kiriman & Tanggapan Konselor</div>
+          <div class="stack" id="studentSubmissionsList"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-riasec">
+        <div class="card">
+          <div class="item-head" style="margin-bottom: 10px;">
+            <div>
+              <div class="card-title">🧭 Tes Minat & Bakat RIASEC Lengkap (18 Soal)</div>
+              <div class="card-sub">Mengukur kecenderungan Realistic (R), Investigative (I), Artistic (A), Social (S), Enterprising (E), dan Conventional (C).</div>
+            </div>
+            <span class="badge b-violet" id="sQuizProg">0 / 18 Terjawab</span>
+          </div>
+          <form id="sQuizForm">
+            <div id="sQuizContainer"></div>
+            <button type="button" class="btn btn-primary" style="margin-top: 10px;" onclick="submitStudentRiasec()">
+              🎯 Hitung Kode RIASEC & Sinkronkan ke Konselor
+            </button>
+          </form>
+          <div id="sRiasecSummary" style="margin-top: 14px;"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-career">
+        <div class="card">
+          <div class="card-title">🎓 Direktori Karier, Jurusan & Bakat</div>
+          <div class="card-sub" style="margin-bottom: 12px;">Jelajahi profil 6 tipe RIASEC beserta jurusan, jalur pengembangan bakat, dan prospek karier.</div>
+          <div class="filter-row" id="careerFilterRow"></div>
+          <div class="grid-12" id="careerCardsGrid"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-s-vault">
+        <div class="card">
+          <div class="card-title">🔐 Backup & Sinkronisasi Data (JSON)</div>
+          <div class="card-sub" style="margin-bottom: 12px;">Unduh atau pulihkan data JSON berisi daftar mahasiswa/siswa, RPL, riwayat kasus, dan hasil tes RIASEC.</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-primary" onclick="downloadJson()">⬇️ Export JSON</button>
+            <label class="btn btn-ghost" style="cursor:pointer;">
+              ⬆️ Import JSON
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="uploadJson(event)" />
+            </label>
+            <button class="btn btn-ghost" onclick="restoreSampleData()">♻️ Muat Ulang Data Contoh Lengkap</button>
+            <button class="btn btn-danger" onclick="resetAllData()">🗑️ Kosongkan Semua Data</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FUNGSI KONSELOR / DOSEN ================= -->
+      <section class="panel" id="panel-c-dash">
+        <div class="grid-12">
+          <div class="card card-hero-counselor c12">
+            <span class="badge b-violet">🩺 FUNGSI KONSELOR / DOSEN • MONITORING, RPL & DATA MAHASISWA</span>
+            <h1 style="font-size: 1.48rem; margin-top: 8px;">Dashboard Konselor, RPL & Tindak Lanjut</h1>
+            <p class="card-sub" style="margin-top: 5px; max-width: 720px;">
+              Kelola kasus yang masuk dari siswa/mahasiswa, ubah status & tulis catatan tindak lanjut, pantau <strong>RPL (Rencana Pelaksanaan Layanan)</strong>, dan hubungi WhatsApp langsung.
+            </p>
+            <div class="kpi-row">
+              <div class="kpi-box"><small>Total Kasus Masuk</small><div class="val" id="cKpiTotal">0</div></div>
+              <div class="kpi-box"><small>Menunggu Respon</small><div class="val" style="color:#fcd34d;" id="cKpiPending">0</div></div>
+              <div class="kpi-box"><small>RPL Selesai</small><div class="val" style="color:#7dd3fc;" id="cKpiRpl">0/0</div></div>
+              <div class="kpi-box"><small>Data Mahasiswa/Siswa</small><div class="val" style="color:#6ee7b7;" id="cKpiStudents">0</div></div>
+            </div>
+          </div>
+
+          <div class="card c12">
+            <div class="item-head" style="margin-bottom: 12px;">
+              <div>
+                <div class="card-title">Daftar Kasus & Pengajuan Layanan</div>
+                <div class="card-sub">Filter status, perbarui status layanan, tulis catatan konselor, atau klik WA untuk menghubungi.</div>
+              </div>
+              <select id="cStatusFilter" onchange="renderCounselorCases()" style="width:auto; padding:7px 11px; font-size:0.8rem;">
+                <option value="ALL">Semua Status</option>
+                <option value="Menunggu">Menunggu</option>
+                <option value="Dijadwalkan">Dijadwalkan</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+            <div class="stack" id="counselorCaseList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-c-rpl">
+        <div class="card">
+          <div class="item-head" style="margin-bottom: 10px;">
+            <div>
+              <div class="card-title">📋 RPL — Rencana Pelaksanaan Layanan BK</div>
+              <div class="card-sub">Kelola rencana layanan (Bimbingan Klasikal, Bimbingan Kelompok, Konseling Individual, Konsultasi, Bimbingan Karier) dan centang yang sudah terlaksana.</div>
+            </div>
+            <span class="badge b-cyan" id="rplProgressBadge">0 / 0 Terlaksana</span>
+          </div>
+
+          <div class="row-2" style="margin-bottom: 12px;">
+            <div class="field">
+              <label for="rplTitle">Topik / Judul RPL</label>
+              <input type="text" id="rplTitle" placeholder="Contoh: Perencanaan Studi Lanjut & Pemetaan Minat Bakat" />
+            </div>
+            <div class="field">
+              <label for="rplType">Jenis Layanan BK</label>
+              <select id="rplType">
+                <option value="Bimbingan Klasikal">Bimbingan Klasikal</option>
+                <option value="Bimbingan Kelompok">Bimbingan Kelompok</option>
+                <option value="Konseling Individual">Konseling Individual</option>
+                <option value="Bimbingan Karier">Bimbingan Karier</option>
+                <option value="Konsultasi / Kolaborasi">Konsultasi / Kolaborasi</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2" style="margin-bottom: 12px;">
+            <div class="field">
+              <label for="rplTarget">Sasaran / Kelas / Mahasiswa</label>
+              <input type="text" id="rplTarget" placeholder="Contoh: Mahasiswa / Siswa Bimbingan" />
+            </div>
+            <div class="field">
+              <label for="rplOutcome">Capaian / Tujuan Layanan</label>
+              <input type="text" id="rplOutcome" placeholder="Contoh: Peserta mampu menyusun rencana belajar & target" />
+            </div>
+          </div>
+          <button class="btn btn-counselor" style="margin-bottom: 14px;" onclick="addRplItem()">➕ Tambah RPL Baru</button>
+
+          <div class="rpl-grid" id="rplListGrid"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-c-students">
+        <div class="card">
+          <div class="item-head" style="margin-bottom: 12px;">
+            <div>
+              <div class="card-title">👥 Data Mahasiswa / Siswa & Rekap RIASEC</div>
+              <div class="card-sub">Lihat daftar data mahasiswa/siswa (termasuk data contoh bawaan), tambah data baru, dan hubungi WhatsApp langsung.</div>
+            </div>
+          </div>
+
+          <div class="item-card" style="margin-bottom: 14px;">
+            <strong style="font-size:0.88rem;">Tambah Data Mahasiswa / Siswa</strong>
+            <div class="row-2">
+              <div class="field">
+                <label for="newStName">Nama Lengkap</label>
+                <input type="text" id="newStName" placeholder="Nama mahasiswa/siswa" />
+              </div>
+              <div class="field">
+                <label for="newStId">NPM / Kelas / Prodi</label>
+                <input type="text" id="newStId" placeholder="Contoh: 25150050 • Pend. Informatika III B" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="newStWa">Nomor WhatsApp (628...)</label>
+                <input type="text" id="newStWa" placeholder="Contoh: 6281370001122" />
+              </div>
+              <div class="field">
+                <label for="newStRiasec">Kode / Minat Bakat RIASEC</label>
+                <input type="text" id="newStRiasec" placeholder="Contoh: IAS — Investigatif, Seni, Sosial" />
+              </div>
+            </div>
+            <div>
+              <button class="btn btn-primary" onclick="addStudentDirectoryEntry()">➕ Simpan ke Data Mahasiswa/Siswa</button>
+            </div>
+          </div>
+
+          <div class="stack" id="counselorStudentOverview"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-c-settings">
+        <div class="card">
+          <div class="card-title">⚙️ Pengaturan Konselor, Nomor WhatsApp & Data</div>
+          <div class="card-sub" style="margin-bottom: 12px;">Atur identitas konselor, nomor WhatsApp, atau kelola backup data JSON.</div>
+          <div class="row-2">
+            <div class="field">
+              <label for="setCName">Nama Konselor / Dosen</label>
+              <input type="text" id="setCName" />
+            </div>
+            <div class="field">
+              <label for="setCWa">Nomor WhatsApp Konselor (628...)</label>
+              <input type="text" id="setCWa" />
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+            <button class="btn btn-counselor" onclick="saveCounselorSettingsFromPanel()">💾 Simpan Pengaturan</button>
+            <button class="btn btn-primary" onclick="downloadJson()">⬇️ Export Backup JSON</button>
+            <button class="btn btn-ghost" onclick="restoreSampleData()">♻️ Muat Ulang Data Contoh Lengkap</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-dock" id="mobileDock"></nav>
+
+  <script>
+    const STORAGE_KEY = "aura_bk_complete_v1";
+
+    const RIASEC_INFO = {
+      R: { name: "Realistic (Praktik & Teknik)", majors: "Pend. Informatika / Teknik / PJKR", clubs: "Olahraga, Robotika, Praktik Lab", career: "Teknisi, Instruktur Praktik, Spesialis Lapangan" },
+      I: { name: "Investigative (Riset & Analitis)", majors: "Informatika / Sistem Informasi / Sains", clubs: "KIR, Riset Data, Pemrograman", career: "Analis Sistem, Peneliti, Pengembang Aplikasi" },
+      A: { name: "Artistic (Seni & Kreatif)", majors: "DKV / Multimedia / Seni Pertunjukan", clubs: "Tari, Musik, Desain Grafis, Video", career: "Desainer Kreatif, Content Creator, Editor" },
+      S: { name: "Social (Sosial & Konseling)", majors: "Bimbingan Konseling / Psikologi / Pend.", clubs: "Konselor Sebaya, Organisasi Sosial", career: "Konselor, Pendidik, Fasilitator Pelatihan" },
+      E: { name: "Enterprising (Kepemimpinan & Manajemen)", majors: "Manajemen / Komunikasi / Kewirausahaan", clubs: "Kepanitiaan, Organisasi, Kewirausahaan", career: "Koordinator Proyek, Wirausaha, Manajer Tim" },
+      C: { name: "Conventional (Terstruktur & Administrasi)", majors: "Administrasi / Akuntansi / SIM", clubs: "Arsip & Dokumentasi, Manajemen Data", career: "Administrator Data, Staf Operasional, Analis Arsip" }
+    };
+
+    const TOPIC_RULES = {
+      "Karier & Pemilihan Jurusan": {
+        code: "I",
+        service: "Bimbingan Karier & Minat Bakat",
+        steps: [
+          "Petakan kecenderungan RIASEC, mata kuliah/pelajaran favorit, dan target karier.",
+          "Siapkan pertanyaan kunci untuk sesi bimbingan karier bersama konselor.",
+          "Susun rencana pengembangan portofolio atau keterampilan pendukung."
+        ]
+      },
+      "Akademik, Tugas & Ujian": {
+        code: "C",
+        service: "Bimbingan Belajar / Akademik",
+        steps: [
+          "Urutkan tugas dan proyek berdasarkan tenggat serta tingkat kesulitan.",
+          "Bagi pekerjaan besar menjadi blok waktu belajar 25–45 menit.",
+          "Catat bagian materi yang perlu didiskusikan dengan dosen/guru/konselor."
+        ]
+      },
+      "Relasi Pertemanan & Sosial": {
+        code: "S",
+        service: "Bimbingan Kelompok & Sosial",
+        steps: [
+          "Beri jeda sebelum merespons agar komunikasi tetap tenang dan objektif.",
+          "Sampaikan kebutuhan dan sudut pandang secara jujur serta sopan.",
+          "Diskusikan langkah penyelesaian bersama dalam bimbingan kelompok/individual."
+        ]
+      },
+      "Keluarga & Lingkungan Rumah": {
+        code: "S",
+        service: "Konseling Individual",
+        steps: [
+          "Pisahkan hal yang berada dalam kendali diri dengan hal di luar kendali.",
+          "Cari waktu yang tepat untuk berdialog secara terbuka dan empatik.",
+          "Gunakan sesi konseling individual sebagai ruang aman untuk mengurai beban."
+        ]
+      },
+      "Kepercayaan Diri & Emosi": {
+        code: "A",
+        service: "Konseling Individual",
+        steps: [
+          "Kenali emosi yang muncul tanpa menghakimi diri sendiri.",
+          "Lakukan latihan napas dalam perlahan untuk menenangkan respons tubuh.",
+          "Salurkan potensi positif melalui karya, olahraga, atau aktivitas yang bermakna."
+        ]
+      }
+    };
+
+    const FULL_QUIZ = [
+      { id: 1, q: "Aktivitas praktik atau olahraga paling membuatmu bersemangat?", opts: [
+        { t: "Sangat sesuai (Praktik / Olahraga)", c: "R" },
+        { t: "Riset / analisis data & logika", c: "I" },
+        { t: "Desain / seni / media kreatif", c: "A" },
+        { t: "Membantu & mendampingi orang lain", c: "S" },
+        { t: "Memimpin & mengatur kegiatan", c: "E" },
+        { t: "Menyusun jadwal & data teratur", c: "C" }
+      ]},
+      { id: 2, q: "Saat ada tugas kelompok, peran apa yang paling cocok untukmu?", opts: [
+        { t: "Menangani praktik alat / teknis lapangan", c: "R" },
+        { t: "Mencari referensi, data & analisis", c: "I" },
+        { t: "Merancang visual, slide atau konsep kreatif", c: "A" },
+        { t: "Menjaga komunikasi & kekompakan tim", c: "S" },
+        { t: "Mengkoordinasi pembagian tugas & presentasi", c: "E" },
+        { t: "Merapikan dokumen, format & catatan", c: "C" }
+      ]},
+      { id: 3, q: "Suasana belajar yang paling membantumu fokus?", opts: [
+        { t: "Praktik langsung di lab atau lapangan", c: "R" },
+        { t: "Eksplorasi konsep & pemecahan masalah", c: "I" },
+        { t: "Bebas berekspresi & berinovasi", c: "A" },
+        { t: "Diskusi hangat & saling mendukung", c: "S" },
+        { t: "Tantangan target & kepemimpinan", c: "E" },
+        { t: "Struktur jelas & tahapan terukur", c: "C" }
+      ]},
+      { id: 4, q: "Kekuatan utama yang sering diakui teman atau pembimbingmu?", opts: [
+        { t: "Cekatan & terampil mempraktikkan", c: "R" },
+        { t: "Teliti menganalisis & bernalar kuat", c: "I" },
+        { t: "Kreatif & peka terhadap estetika", c: "A" },
+        { t: "Empatik & mudah diajak bicara", c: "S" },
+        { t: "Percaya diri mengambil inisiatif", c: "E" },
+        { t: "Disiplin & rapi dalam pengelolaan", c: "C" }
+      ]},
+      { id: 5, q: "Bidang pengembangan diri mana yang paling ingin kamu asah?", opts: [
+        { t: "Keterampilan teknis & olahraga", c: "R" },
+        { t: "Kemampuan riset & pemecahan masalah", c: "I" },
+        { t: "Seni, desain, editing & kreativitas", c: "A" },
+        { t: "Komunikasi interpersonal & konseling", c: "S" },
+        { t: "Kepemimpinan, negosiasi & proyek", c: "E" },
+        { t: "Manajemen waktu, arsip & administrasi", c: "C" }
+      ]},
+      { id: 6, q: "Jenis proyek atau tugas yang paling menarik bagimu?", opts: [
+        { t: "Membangun prototipe / simulasi / praktik", c: "R" },
+        { t: "Menyusun kajian, analisis atau laporan riset", c: "I" },
+        { t: "Membuat media presentasi, poster atau video", c: "A" },
+        { t: "Kegiatan pendampingan atau layanan sosial", c: "S" },
+        { t: "Merancang program kerja atau kegiatan tim", c: "E" },
+        { t: "Menyusun rekap data, tabel & laporan rapi", c: "C" }
+      ]},
+      { id: 7, q: "Saat menghadapi masalah baru, langkah pertamamu biasanya?", opts: [
+        { t: "Langsung mencoba & menguji secara praktis", c: "R" },
+        { t: "Mencari tahu akar masalah & data pendukung", c: "I" },
+        { t: "Mencari cara pendekatan yang berbeda/kreatif", c: "A" },
+        { t: "Bercerita atau berdiskusi dengan orang terpercaya", c: "S" },
+        { t: "Menentukan target & mengambil keputusan cepat", c: "E" },
+        { t: "Membuat daftar langkah sistematis", c: "C" }
+      ]},
+      { id: 8, q: "Lingkungan kerja/kegiatan yang paling membuatmu betah?", opts: [
+        { t: "Aktif bergerak & berbasis praktik", c: "R" },
+        { t: "Kritis, ilmiah & penuh ide analisis", c: "I" },
+        { t: "Dinamis, ekspresif & penuh warna", c: "A" },
+        { t: "Kolaboratif, ramah & berorientasi manusia", c: "S" },
+        { t: "Kompetitif sehat & berorientasi hasil", c: "E" },
+        { t: "Tertib, terstandar & terorganisasi", c: "C" }
+      ]},
+      { id: 9, q: "Topik bacaan atau tontonan yang paling sering kamu pilih?", opts: [
+        { t: "Teknologi terapan, alat & olahraga", c: "R" },
+        { t: "Sains, teknologi & analisis kasus", c: "I" },
+        { t: "Seni, desain, musik & cerita kreatif", c: "A" },
+        { t: "Psikologi, relasi & pengembangan diri", c: "S" },
+        { t: "Kepemimpinan, bisnis & kisah sukses", c: "E" },
+        { t: "Produktivitas, manajemen & keteraturan", c: "C" }
+      ]},
+      { id: 10, q: "Dalam sebuah kepanitiaan atau organisasi, kamu paling cocok di?", opts: [
+        { t: "Perlengkapan / teknis / lapangan", c: "R" },
+        { t: "Kajian / substansi / evaluasi", c: "I" },
+        { t: "Publikasi, dokumentasi & desain kreatif", c: "A" },
+        { t: "Humas / pendampingan peserta", c: "S" },
+        { t: "Ketua / koordinator divisi / acara", c: "E" },
+        { t: "Kesekretariatan / bendahara / pendataan", c: "C" }
+      ]},
+      { id: 11, q: "Apa yang paling memotivasimu menyelesaikan target?", opts: [
+        { t: "Hasil nyata yang bisa diuji/dipakai", c: "R" },
+        { t: "Pemahaman mendalam atas suatu hal", c: "I" },
+        { t: "Kepuasan mengekspresikan ide orisinal", c: "A" },
+        { t: "Dampak positif bagi orang lain", c: "S" },
+        { t: "Pencapaian prestasi & tanggung jawab besar", c: "E" },
+        { t: "Keteraturan & ketepatan waktu", c: "C" }
+      ]},
+      { id: 12, q: "Hal apa yang paling ingin kamu hindari saat belajar?", opts: [
+        { t: "Hafalan kosong tanpa praktik", c: "R" },
+        { t: "Kesimpulan tergesa tanpa bukti", c: "I" },
+        { t: "Format kaku yang membatasi kreativitas", c: "A" },
+        { t: "Konflik & kurangnya komunikasi", c: "S" },
+        { t: "Situasi pasif tanpa arah gerak", c: "E" },
+        { t: "Data berantakan & jadwal tidak jelas", c: "C" }
+      ]},
+      { id: 13, q: "Bagaimana caramu menyiapkan diri menghadapi ujian atau presentasi?", opts: [
+        { t: "Simulasi & latihan praktik berulang", c: "R" },
+        { t: "Merangkum konsep inti & latihan soal analisis", c: "I" },
+        { t: "Menyiapkan visual menarik & alur cerita", c: "A" },
+        { t: "Belajar bersama atau saling tanya jawab teman", c: "S" },
+        { t: "Menetapkan target nilai & poin utama", c: "E" },
+        { t: "Menyusun jadwal belajar harian yang rapi", c: "C" }
+      ]},
+      { id: 14, q: "Bentuk umpan balik yang paling membantumu berkembang?", opts: [
+        { t: "Contoh praktik langsung yang benar", c: "R" },
+        { t: "Penjelasan logis & alasan yang jelas", c: "I" },
+        { t: "Saran estetika & pengembangan ide", c: "A" },
+        { t: "Dorongan empatik & dukungan moral", c: "S" },
+        { t: "Tantangan target & arahan strategis", c: "E" },
+        { t: "Catatan koreksi detail & terstruktur", c: "C" }
+      ]},
+      { id: 15, q: "Jika memiliki waktu luang di akhir pekan, kamu memilih?", opts: [
+        { t: "Olahraga atau aktivitas fisik/praktik", c: "R" },
+        { t: "Membaca, riset atau mencoba fitur/sistem baru", c: "I" },
+        { t: "Menggambar, mengedit video atau berkarya seni", c: "A" },
+        { t: "Berkumpul & mengobrol hangat dengan teman/keluarga", c: "S" },
+        { t: "Merencanakan agenda atau peluang kegiatan", c: "E" },
+        { t: "Merapikan file, catatan & jadwal minggu depan", c: "C" }
+      ]},
+      { id: 16, q: "Dalam memilih jalur studi atau karier, faktor terpenting bagimu?", opts: [
+        { t: "Keterampilan aplikatif & lapangan", c: "R" },
+        { t: "Ruang analisis, riset & pemecahan masalah", c: "I" },
+        { t: "Kebebasan berkreasi & inovasi", c: "A" },
+        { t: "Interaksi manusia & kebermanfaatan sosial", c: "S" },
+        { t: "Jenjang kepemimpinan & peluang berkembang", c: "E" },
+        { t: "Stabilitas sistem & tata kelola yang jelas", c: "C" }
+      ]},
+      { id: 17, q: "Saat melihat teman kesulitan memahami materi, kamu cenderung?", opts: [
+        { t: "Menunjukkan cara mempraktikkannya", c: "R" },
+        { t: "Menjelaskan logika dasarnya langkah demi langkah", c: "I" },
+        { t: "Memberi ilustrasi atau analogi yang mudah dibayangkan", c: "A" },
+        { t: "Mendengarkan dengan sabar & menyemangatinya", c: "S" },
+        { t: "Mengajak menyusun strategi belajar bersama", c: "E" },
+        { t: "Membagikan catatan ringkas yang teratur", c: "C" }
+      ]},
+      { id: 18, q: "Fokus utama bimbingan BK yang paling kamu butuhkan saat ini?", opts: [
+        { t: "Menyeimbangkan praktik, aktivitas & studi", c: "R" },
+        { t: "Arah akademik, riset & peminatan", c: "I" },
+        { t: "Pengembangan bakat seni & ekspresi diri", c: "A" },
+        { t: "Penguatan relasi sosial & pengelolaan emosi", c: "S" },
+        { t: "Perencanaan karier & kepemimpinan", c: "E" },
+        { t: "Manajemen waktu, tugas & kedisiplinan", c: "C" }
+      ]}
+    ];
+
+    let state = loadState();
+    let activeRole = null;
+    let activePanel = "";
+    let selectedMood = "Tenang";
+    let careerFilter = "ALL";
+
+    function createSampleData() {
+      return {
+        counselorConfig: {
+          name: "Konselor / Dosen Pembimbing BK",
+          wa: "6281234567890"
+        },
+        studentProfile: {
+          name: "Gadis Sihol Marito",
+          wa: "6285270001234",
+          className: "Pend. Informatika III B (NPM 25150050)",
+          goal: "Mengembangkan minat bakat, manajemen studi, dan rencana karier"
+        },
+        riasecResult: {
+          code3: "IAS",
+          topCode: "I",
+          topName: RIASEC_INFO.I.name,
+          date: "09 Des 2026",
+          scores: { R: 3, I: 5, A: 4, S: 4, E: 1, C: 1 }
+        },
+        studentDirectory: [
+          {
+            id: 101,
+            name: "Gadis Sihol Marito",
+            idInfo: "NPM 25150050 • Pend. Informatika III B",
+            wa: "6285270001234",
+            riasec: "IAS — Investigatif, Seni, Sosial",
+            note: "Aktif pada proyek pengembangan aplikasi, desain presentasi & bimbingan minat bakat."
+          },
+          {
+            id: 102,
+            name: "Rizky Pratama",
+            idInfo: "NPM 25150018 • Pend. Informatika III B",
+            wa: "6281360004455",
+            riasec: "RIC — Realistis, Investigatif, Konvensional",
+            note: "Fokus pada jaringan komputer, praktik lab & penyusunan laporan teknis."
+          },
+          {
+            id: 103,
+            name: "Aulia Rahmawati",
+            idInfo: "NPM 25150032 • Pend. Informatika III A",
+            wa: "6282165007788",
+            riasec: "SEC — Sosial, Enterprising, Konvensional",
+            note: "Minat kuat pada bimbingan kelompok, koordinasi kegiatan & administrasi."
+          }
+        ],
+        rplList: [
+          {
+            id: 201,
+            title: "Pemetaan Minat Bakat (RIASEC) & Arah Pengembangan Diri",
+            type: "Bimbingan Klasikal",
+            target: "Kelas / Mahasiswa Bimbingan",
+            outcome: "Peserta mengenali tipe minat bakat utama serta jurusan & aktivitas pendukungnya.",
+            done: true
+          },
+          {
+            id: 202,
+            title: "Manajemen Waktu, Prioritas Tugas & Pencegahan Kelelahan Akademik",
+            type: "Bimbingan Kelompok",
+            target: "Kelompok Belajar & Bimbingan",
+            outcome: "Peserta menyusun jadwal mingguan realistis dan teknik regulasi stres.",
+            done: false
+          },
+          {
+            id: 203,
+            title: "Sesi Konseling Individual & Perencanaan Karier",
+            type: "Konseling Individual",
+            target: "Mahasiswa / Siswa Terdaftar",
+            outcome: "Peserta memperoleh rencana tindak lanjut yang terukur sesuai kebutuhan pribadi.",
+            done: false
+          },
+          {
+            id: 204,
+            title: "Bimbingan Karier, Portofolio & Persiapan Dunia Kerja/Studi",
+            type: "Bimbingan Karier",
+            target: "Tingkat Menengah & Lanjut",
+            outcome: "Peserta memetakan kompetensi utama dan langkah persiapan karier.",
+            done: false
+          }
+        ],
+        cases: [
+          {
+            id: 301,
+            createdAt: "09 Des 2026, 09:30",
+            studentName: "Gadis Sihol Marito",
+            studentWa: "6285270001234",
+            studentClass: "Pend. Informatika III B (NPM 25150050)",
+            mood: "Semangat",
+            category: "Karier & Pemilihan Jurusan",
+            service: "Bimbingan Karier & Minat Bakat",
+            story: "Ingin mendiskusikan pemetaan minat bakat, pengembangan proyek aplikasi BK, dan arah karier ke depan.",
+            riasecCode: "I",
+            riasecName: RIASEC_INFO.I.name,
+            steps: TOPIC_RULES["Karier & Pemilihan Jurusan"].steps,
+            status: "Dijadwalkan",
+            counselorNote: "Jadwal diskusi bimbingan karier ditetapkan Kamis pukul 10.00 WIB. Silakan siapkan poin pertanyaan."
+          },
+          {
+            id: 302,
+            createdAt: "08 Des 2026, 14:15",
+            studentName: "Rizky Pratama",
+            studentWa: "6281360004455",
+            studentClass: "Pend. Informatika III B",
+            mood: "Lelah",
+            category: "Akademik, Tugas & Ujian",
+            service: "Bimbingan Belajar / Akademik",
+            story: "Menumpuknya laporan praktikum dan tugas kuliah di akhir semester membuat waktu istirahat berkurang.",
+            riasecCode: "R",
+            riasecName: RIASEC_INFO.R.name,
+            steps: TOPIC_RULES["Akademik, Tugas & Ujian"].steps,
+            status: "Menunggu",
+            counselorNote: ""
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const sample = createSampleData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(sample));
+          return sample;
+        }
+        const p = JSON.parse(raw);
+        const s = createSampleData();
+        return {
+          ...s,
+          ...p,
+          counselorConfig: { ...s.counselorConfig, ...(p.counselorConfig || {}) },
+          studentProfile: { ...s.studentProfile, ...(p.studentProfile || {}) },
+          studentDirectory: Array.isArray(p.studentDirectory) ? p.studentDirectory : s.studentDirectory,
+          rplList: Array.isArray(p.rplList) ? p.rplList : s.rplList,
+          cases: Array.isArray(p.cases) ? p.cases : s.cases
+        };
+      } catch {
+        return createSampleData();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    function cleanWaNumber(num) {
+      const digits = (num || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("0")) return "62" + digits.slice(1);
+      return digits;
+    }
+
+    function buildWaUrl(phone, text) {
+      const clean = cleanWaNumber(phone);
+      const encoded = encodeURIComponent(text);
+      return clean ? `https://wa.me/${clean}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    }
+
+    function saveCounselorConfig() {
+      state.counselorConfig = {
+        name: document.getElementById("cfgCounselorName").value.trim() || "Konselor / Dosen BK",
+        wa: cleanWaNumber(document.getElementById("cfgCounselorWa").value) || "6281234567890"
+      };
+      saveState();
+      showToast("Kontak WA Konselor tersimpan");
+    }
+
+    function saveCounselorSettingsFromPanel() {
+      state.counselorConfig = {
+        name: document.getElementById("setCName").value.trim() || "Konselor / Dosen BK",
+        wa: cleanWaNumber(document.getElementById("setCWa").value) || "6281234567890"
+      };
+      saveState();
+      showToast("Pengaturan Konselor diperbarui");
+    }
+
+    function switchToGateway() {
+      document.getElementById("appShell").classList.remove("active");
+      document.getElementById("gatewayScreen").style.display = "flex";
+      document.getElementById("cfgCounselorName").value = state.counselorConfig.name;
+      document.getElementById("cfgCounselorWa").value = state.counselorConfig.wa;
+    }
+
+    function enterRole(role) {
+      activeRole = role;
+      document.getElementById("gatewayScreen").style.display = "none";
+      document.getElementById("appShell").classList.add("active");
+
+      const navItems = role === "student"
+        ? [
+          { id: "s-home", icon: "🏠", label: "Beranda & SOS" },
+          { id: "s-analyze", icon: "🧠", label: "Analisis & Kirim" },
+          { id: "s-riasec", icon: "🧭", label: "Tes RIASEC (18)" },
+          { id: "s-career", icon: "🎓", label: "Karier & Jurusan" },
+          { id: "s-vault", icon: "🔐", label: "Backup JSON" }
+        ]
+        : [
+          { id: "c-dash", icon: "📋", label: "Kasus Masuk" },
+          { id: "c-rpl", icon: "🗂️", label: "RPL Layanan BK" },
+          { id: "c-students", icon: "👥", label: "Data Mahasiswa" },
+          { id: "c-settings", icon: "⚙️", label: "Pengaturan & WA" }
+        ];
+
+      document.getElementById("sideRoleTag").textContent = role === "student" ? "FUNGSI SISWA / MHS" : "FUNGSI KONSELOR / DOSEN";
+      document.getElementById("sideNav").innerHTML = navItems.map(n => `
+        <button class="nav-btn" data-p="${n.id}" onclick="goPanel('${n.id}')">${n.icon} ${n.label}</button>
+      `).join("");
+
+      const dockItems = role === "student"
+        ? [
+          { id: "s-home", icon: "🏠", label: "Beranda" },
+          { id: "s-analyze", icon: "🧠", label: "Analisis" },
+          { id: "s-riasec", icon: "🧭", label: "RIASEC" },
+          { id: "s-career", icon: "🎓", label: "Karier" },
+          { id: "__gw", icon: "🔀", label: "Ganti" }
+        ]
+        : [
+          { id: "c-dash", icon: "📋", label: "Kasus" },
+          { id: "c-rpl", icon: "🗂️", label: "RPL" },
+          { id: "c-students", icon: "👥", label: "Data" },
+          { id: "c-settings", icon: "⚙️", label: "WA" },
+          { id: "__gw", icon: "🔀", label: "Ganti" }
+        ];
+
+      document.getElementById("mobileDock").innerHTML = dockItems.map(d => `
+        <button class="dock-item" data-p="${d.id}" onclick="handleDock('${d.id}')">
+          <span>${d.icon}</span><span>${d.label}</span>
+        </button>
+      `).join("");
+
+      goPanel(navItems[0].id);
+      renderAll();
+    }
+
+    function handleDock(id) {
+      if (id === "__gw") return switchToGateway();
+      goPanel(id);
+    }
+
+    function goPanel(panelId) {
+      activePanel = panelId;
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + panelId));
+      document.querySelectorAll(".nav-btn, .dock-item").forEach(b => b.classList.toggle("active", b.dataset.p === panelId));
+      document.getElementById("topTitle").textContent = activeRole === "student"
+        ? `Portal Siswa/Mahasiswa — ${state.studentProfile.name || "Pengguna Aktif"}`
+        : `Dashboard Konselor/Dosen — ${state.counselorConfig.name}`;
+      document.getElementById("topSub").textContent = activeRole === "student"
+        ? `Terhubung ke ${state.counselorConfig.name} (${state.counselorConfig.wa})`
+        : "Kelola kasus, RPL, data mahasiswa/siswa & koneksi WhatsApp";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function saveStudentIdentity() {
+      const updated = {
+        name: document.getElementById("stName").value.trim() || "Mahasiswa / Siswa",
+        wa: cleanWaNumber(document.getElementById("stWa").value),
+        className: document.getElementById("stClass").value.trim(),
+        goal: document.getElementById("stGoal").value.trim()
+      };
+      state.studentProfile = updated;
+
+      const idx = state.studentDirectory.findIndex(item => item.name.toLowerCase() === updated.name.toLowerCase());
+      const rCode = state.riasecResult ? `${state.riasecResult.code3} — ${state.riasecResult.topName}` : "Belum tes RIASEC";
+      if (idx >= 0) {
+        state.studentDirectory[idx] = {
+          ...state.studentDirectory[idx],
+          name: updated.name,
+          idInfo: updated.className || state.studentDirectory[idx].idInfo,
+          wa: updated.wa || state.studentDirectory[idx].wa,
+          riasec: state.riasecResult ? rCode : state.studentDirectory[idx].riasec
+        };
+      } else {
+        state.studentDirectory.unshift({
+          id: Date.now(),
+          name: updated.name,
+          idInfo: updated.className || "-",
+          wa: updated.wa,
+          riasec: rCode,
+          note: updated.goal || "Profil diperbarui dari portal siswa."
+        });
+      }
+
+      saveState();
+      showToast("Profil tersimpan & tersinkron ke daftar mahasiswa/siswa");
+    }
+
+    function chooseMood(btn, mood) {
+      selectedMood = mood;
+      document.querySelectorAll(".mood-btn").forEach(b => b.classList.toggle("active", b === btn));
+      refreshWaLinks();
+    }
+
+    function refreshWaLinks() {
+      const sName = document.getElementById("stName").value.trim() || state.studentProfile.name || "Siswa/Mahasiswa";
+      const sClass = document.getElementById("stClass").value.trim() || state.studentProfile.className || "-";
+      const cat = document.getElementById("stCategory").value;
+      const srv = document.getElementById("stService").value;
+      const story = document.getElementById("stStory").value.trim() || "-";
+      const riasecCode = state.riasecResult ? state.riasecResult.code3 : "Belum tes";
+
+      const msg = `Halo ${state.counselorConfig.name}, saya ${sName} (${sClass}).
+Layanan: ${srv}
+Bidang: ${cat}
+Mood: ${selectedMood}
+Kode RIASEC: ${riasecCode}
+Pesan: ${story}`;
+      const url = buildWaUrl(state.counselorConfig.wa, msg);
+
+      document.getElementById("formWaCounselor").href = url;
+      document.getElementById("heroWaCounselor").href = url;
+      document.getElementById("topWaBtn").href = url;
+
+      const sosMsg = `DARURAT / PRIORITAS BK: Halo ${state.counselorConfig.name}, saya ${sName} (${sClass}) membutuhkan bantuan konseling segera.`;
+      document.getElementById("sosWaBtn").href = buildWaUrl(state.counselorConfig.wa, sosMsg);
+    }
+
+    function sendPrioritySosCase() {
+      const sp = state.studentProfile;
+      const entry = {
+        id: Date.now(),
+        createdAt: new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }),
+        studentName: sp.name || "Siswa / Mahasiswa",
+        studentWa: sp.wa || "",
+        studentClass: sp.className || "-",
+        mood: "Tertekan",
+        category: "Kepercayaan Diri & Emosi",
+        service: "Konseling Individual (SOS)",
+        story: "[PRIORITAS SOS] Membutuhkan pendampingan/respon cepat dari konselor.",
+        riasecCode: state.riasecResult ? state.riasecResult.topCode : "S",
+        riasecName: RIASEC_INFO[state.riasecResult ? state.riasecResult.topCode : "S"].name,
+        steps: TOPIC_RULES["Kepercayaan Diri & Emosi"].steps,
+        status: "Menunggu",
+        counselorNote: ""
+      };
+      state.cases.unshift(entry);
+      saveState();
+      showToast("Pesan SOS prioritas terkirim ke Dashboard Konselor");
+    }
+
+    function runAndSendToCounselor() {
+      const sName = document.getElementById("stName").value.trim() || state.studentProfile.name || "Siswa / Mahasiswa";
+      const sWa = cleanWaNumber(document.getElementById("stWa").value) || state.studentProfile.wa || "";
+      const sClass = document.getElementById("stClass").value.trim() || state.studentProfile.className || "";
+
+      state.studentProfile = { ...state.studentProfile, name: sName, wa: sWa, className: sClass };
+
+      const category = document.getElementById("stCategory").value;
+      const service = document.getElementById("stService").value;
+      const story = document.getElementById("stStory").value.trim() || `Pengajuan ${service} pada bidang ${category}.`;
+      const rule = TOPIC_RULES[category] || TOPIC_RULES["Karier & Pemilihan Jurusan"];
+      const matchedCode = (state.riasecResult && state.riasecResult.topCode) || rule.code;
+      const rInfo = RIASEC_INFO[matchedCode] || RIASEC_INFO.S;
+
+      const entry = {
+        id: Date.now(),
+        createdAt: new Date().toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }),
+        studentName: sName,
+        studentWa: sWa,
+        studentClass: sClass,
+        mood: selectedMood,
+        category,
+        service,
+        story,
+        riasecCode: matchedCode,
+        riasecName: rInfo.name,
+        steps: rule.steps,
+        status: "Menunggu",
+        counselorNote: ""
+      };
+
+      state.cases.unshift(entry);
+      saveState();
+
+      const box = document.getElementById("studentTrioBox");
+      box.classList.add("show");
+      document.getElementById("trioHeadTitle").textContent = `${service} — ${category}`;
+      document.getElementById("trioSolList").innerHTML = rule.steps.map(s => `<li style="margin-bottom:5px;">${s}</li>`).join("");
+      document.getElementById("trioRiasecBox").innerHTML = `
+        <strong>[${matchedCode}] ${rInfo.name}</strong>
+        <div style="color:var(--text-sub); margin-top:4px;">Jurusan: ${rInfo.majors}</div>
+        <div style="color:#6ee7b7; margin-top:3px;">Bakat/Kegiatan: ${rInfo.clubs}</div>
+      `;
+      const waLink = buildWaUrl(state.counselorConfig.wa, `Halo ${state.counselorConfig.name}, saya ${sName} (${sClass}) baru mengirim pengajuan ${service} terkait ${category}.`);
+      document.getElementById("trioServiceBox").innerHTML = `
+        <div>Laporan sudah masuk ke <strong>Dashboard Konselor</strong> dengan status <strong>Menunggu</strong>.</div>
+        <a class="btn btn-wa" style="margin-top:8px; width:100%;" href="${waLink}" target="_blank" rel="noopener">💬 Konfirmasi via WA Konselor</a>
+      `;
+
+      document.getElementById("stStory").value = "";
+      refreshWaLinks();
+      showToast("Analisis selesai & terkirim ke Konselor!");
+    }
+
+    function renderStudentQuiz() {
+      const wrap = document.getElementById("sQuizContainer");
+      wrap.innerHTML = FULL_QUIZ.map(item => `
+        <div class="q-card">
+          <div style="font-weight:700; font-size:0.87rem;">${item.id}. ${item.q}</div>
+          <div class="q-opts">
+            ${item.opts.map(o => `
+              <label class="q-opt">
+                <input type="radio" name="sq_${item.id}" value="${o.c}" onchange="updateStudentQuizCount()" />
+                <span>${o.t}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+      updateStudentQuizCount();
+    }
+
+    function updateStudentQuizCount() {
+      let c = 0;
+      FULL_QUIZ.forEach(item => {
+        if (document.querySelector(`input[name="sq_${item.id}"]:checked`)) c++;
+      });
+      document.getElementById("sQuizProg").textContent = `${c} / ${FULL_QUIZ.length} Terjawab`;
+    }
+
+    function submitStudentRiasec() {
+      const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      let answered = 0;
+      FULL_QUIZ.forEach(item => {
+        const picked = document.querySelector(`input[name="sq_${item.id}"]:checked`);
+        if (picked) {
+          scores[picked.value]++;
+          answered++;
+        }
+      });
+      if (answered < FULL_QUIZ.length) {
+        showToast(`Jawab ${FULL_QUIZ.length - answered} soal lagi ya`);
+        return;
+      }
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const code3 = sorted.slice(0, 3).map(x => x[0]).join("");
+      const topCode = sorted[0][0];
+      state.riasecResult = {
+        code3,
+        topCode,
+        topName: RIASEC_INFO[topCode].name,
+        date: new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
+        scores
+      };
+
+      const sName = (state.studentProfile.name || "").toLowerCase();
+      if (sName) {
+        state.studentDirectory = state.studentDirectory.map(st =>
+          st.name.toLowerCase() === sName ? { ...st, riasec: `${code3} — ${RIASEC_INFO[topCode].name}` } : st
+        );
+      }
+
+      saveState();
+      refreshWaLinks();
+      showToast(`Kode RIASEC ${code3} tersimpan & tersinkron`);
+    }
+
+    function renderCareerDirectory() {
+      const filters = ["ALL", "R", "I", "A", "S", "E", "C"];
+      document.getElementById("careerFilterRow").innerHTML = filters.map(f => `
+        <button class="pill-btn ${careerFilter === f ? "active" : ""}" onclick="setCareerFilter('${f}')">
+          ${f === "ALL" ? "Semua Tipe (6)" : `${f} — ${RIASEC_INFO[f].name.split(" ")[0]}`}
+        </button>
+      `).join("");
+
+      const entries = Object.entries(RIASEC_INFO).filter(([k]) => careerFilter === "ALL" || careerFilter === k);
+      document.getElementById("careerCardsGrid").innerHTML = entries.map(([k, info]) => `
+        <div class="card c6" style="padding:16px;">
+          <div class="item-head">
+            <strong style="font-size:1rem;">[${k}] ${info.name}</strong>
+            <span class="badge b-cyan">Tipe ${k}</span>
+          </div>
+          <div style="font-size:0.83rem; color:var(--text-sub); margin-top:8px;"><strong>Jurusan / Studi:</strong> ${info.majors}</div>
+          <div style="font-size:0.83rem; color:#6ee7b7; margin-top:4px;"><strong>Bakat & Kegiatan:</strong> ${info.clubs}</div>
+          <div style="font-size:0.83rem; color:#fcd34d; margin-top:4px;"><strong>Arah Karier:</strong> ${info.career}</div>
+        </div>
+      `).join("");
+    }
+
+    function setCareerFilter(f) {
+      careerFilter = f;
+      renderCareerDirectory();
+    }
+
+    function addRplItem() {
+      const title = document.getElementById("rplTitle").value.trim();
+      const type = document.getElementById("rplType").value;
+      const target = document.getElementById("rplTarget").value.trim() || "Mahasiswa / Siswa";
+      const outcome = document.getElementById("rplOutcome").value.trim() || "Pencapaian layanan bimbingan & konseling.";
+      if (!title) {
+        showToast("Isi judul/topik RPL terlebih dahulu");
+        return;
+      }
+      state.rplList.unshift({
+        id: Date.now(),
+        title,
+        type,
+        target,
+        outcome,
+        done: false
+      });
+      document.getElementById("rplTitle").value = "";
+      document.getElementById("rplTarget").value = "";
+      document.getElementById("rplOutcome").value = "";
+      saveState();
+      showToast("RPL baru ditambahkan");
+    }
+
+    function toggleRplDone(id) {
+      state.rplList = state.rplList.map(r => r.id === id ? { ...r, done: !r.done } : r);
+      saveState();
+    }
+
+    function deleteRplItem(id) {
+      state.rplList = state.rplList.filter(r => r.id !== id);
+      saveState();
+      showToast("RPL dihapus");
+    }
+
+    function addStudentDirectoryEntry() {
+      const name = document.getElementById("newStName").value.trim();
+      const idInfo = document.getElementById("newStId").value.trim();
+      const wa = cleanWaNumber(document.getElementById("newStWa").value);
+      const riasec = document.getElementById("newStRiasec").value.trim() || "Belum tes RIASEC";
+      if (!name) {
+        showToast("Isi nama mahasiswa/siswa terlebih dahulu");
+        return;
+      }
+      state.studentDirectory.unshift({
+        id: Date.now(),
+        name,
+        idInfo: idInfo || "-",
+        wa,
+        riasec,
+        note: "Data diinput langsung dari menu Konselor."
+      });
+      document.getElementById("newStName").value = "";
+      document.getElementById("newStId").value = "";
+      document.getElementById("newStWa").value = "";
+      document.getElementById("newStRiasec").value = "";
+      saveState();
+      showToast("Data mahasiswa/siswa ditambahkan");
+    }
+
+    function deleteStudentEntry(id) {
+      state.studentDirectory = state.studentDirectory.filter(s => s.id !== id);
+      saveState();
+      showToast("Data mahasiswa/siswa dihapus");
+    }
+
+    function updateCaseStatus(caseId, status) {
+      state.cases = state.cases.map(c => c.id === caseId ? { ...c, status } : c);
+      saveState();
+      showToast(`Status kasus diubah menjadi ${status}`);
+    }
+
+    function saveCounselorNote(caseId) {
+      const inp = document.getElementById(`cnote_${caseId}`);
+      if (!inp) return;
+      state.cases = state.cases.map(c => c.id === caseId ? { ...c, counselorNote: inp.value.trim() } : c);
+      saveState();
+      showToast("Catatan konselor tersimpan");
+    }
+
+    function deleteCase(caseId) {
+      state.cases = state.cases.filter(c => c.id !== caseId);
+      saveState();
+      showToast("Data kasus dihapus");
+    }
+
+    function renderCounselorCases() {
+      const filter = document.getElementById("cStatusFilter").value;
+      const list = state.cases.filter(c => filter === "ALL" || c.status === filter);
+      const box = document.getElementById("counselorCaseList");
+
+      if (!list.length) {
+        box.innerHTML = `<div class="item-card"><span class="card-sub">Belum ada kasus untuk filter ini.</span></div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(c => {
+        const badgeCls = c.status === "Selesai" ? "b-emerald" : c.status === "Dijadwalkan" ? "b-cyan" : "b-amber";
+        const waMsg = `Halo ${c.studentName}, saya ${state.counselorConfig.name} menindaklanjuti pengajuan ${c.service} (${c.category}) di AURA BK.`;
+        const waBtn = c.studentWa
+          ? `<a class="btn btn-wa" style="padding:6px 11px; font-size:0.76rem;" href="${buildWaUrl(c.studentWa, waMsg)}" target="_blank" rel="noopener">💬 WA (${c.studentWa})</a>`
+          : `<span class="badge b-rose">No. WA Belum Ada</span>`;
+
+        return `
+          <div class="item-card">
+            <div class="item-head">
+              <div>
+                <strong>${c.studentName}</strong>
+                <span style="font-size:0.78rem; color:var(--text-sub);"> • ${c.studentClass || "-"} • ${c.createdAt}</span>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="badge b-violet">${c.service}</span>
+                <span class="badge b-emerald">RIASEC [${c.riasecCode}]</span>
+                <span class="badge ${badgeCls}">${c.status}</span>
+              </div>
+            </div>
+
+            <div style="font-size:0.86rem;"><strong>Bidang (${c.mood}):</strong> ${c.story}</div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; padding-top:6px; border-top:1px dashed var(--border);">
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <select onchange="updateCaseStatus(${c.id}, this.value)" style="width:auto; padding:6px 10px; font-size:0.78rem;">
+                  <option value="Menunggu" ${c.status === "Menunggu" ? "selected" : ""}>Menunggu</option>
+                  <option value="Dijadwalkan" ${c.status === "Dijadwalkan" ? "selected" : ""}>Dijadwalkan</option>
+                  <option value="Selesai" ${c.status === "Selesai" ? "selected" : ""}>Selesai</option>
+                </select>
+                ${waBtn}
+              </div>
+              <button class="btn btn-danger" style="padding:6px 10px; font-size:0.75rem;" onclick="deleteCase(${c.id})">Hapus</button>
+            </div>
+
+            <div style="display:flex; gap:6px; margin-top:4px;">
+              <input type="text" id="cnote_${c.id}" value="${(c.counselorNote || "").replace(/"/g, "&quot;")}" placeholder="Tulis catatan / jadwal / tindak lanjut konselor..." style="padding:8px 10px; font-size:0.82rem;" />
+              <button class="btn btn-counselor" style="padding:8px 13px; font-size:0.78rem;" onclick="saveCounselorNote(${c.id})">Simpan Catatan</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRplSection() {
+      const total = state.rplList.length;
+      const doneCount = state.rplList.filter(r => r.done).length;
+      document.getElementById("rplProgressBadge").textContent = `${doneCount} / ${total} Terlaksana`;
+      document.getElementById("cKpiRpl").textContent = `${doneCount}/${total}`;
+
+      document.getElementById("rplListGrid").innerHTML = state.rplList.length
+        ? state.rplList.map(r => `
+          <div class="rpl-card ${r.done ? "done" : ""}">
+            <div class="item-head">
+              <span class="badge b-violet">${r.type}</span>
+              <button class="btn btn-danger" style="padding:4px 9px; font-size:0.72rem;" onclick="deleteRplItem(${r.id})">Hapus</button>
+            </div>
+            <label class="rpl-check">
+              <input type="checkbox" ${r.done ? "checked" : ""} onchange="toggleRplDone(${r.id})" />
+              <span>${r.title}</span>
+            </label>
+            <div style="font-size:0.8rem; color:var(--text-sub);"><strong>Sasaran:</strong> ${r.target}</div>
+            <div style="font-size:0.8rem; color:#6ee7b7;"><strong>Capaian:</strong> ${r.outcome}</div>
+          </div>
+        `).join("")
+        : `<div class="item-card"><span class="card-sub">Belum ada RPL yang tercatat.</span></div>`;
+    }
+
+    function downloadJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `aura-bk-lengkap-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File JSON lengkap berhasil diunduh");
+    }
+
+    function uploadJson(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const s = createSampleData();
+          state = {
+            ...s,
+            ...parsed,
+            counselorConfig: { ...s.counselorConfig, ...(parsed.counselorConfig || {}) },
+            studentProfile: { ...s.studentProfile, ...(parsed.studentProfile || {}) },
+            studentDirectory: Array.isArray(parsed.studentDirectory) ? parsed.studentDirectory : s.studentDirectory,
+            rplList: Array.isArray(parsed.rplList) ? parsed.rplList : s.rplList,
+            cases: Array.isArray(parsed.cases) ? parsed.cases : s.cases
+          };
+          saveState();
+          showToast("Data JSON berhasil dipulihkan");
+        } catch {
+          showToast("File JSON tidak valid");
+        }
+      };
+      reader.readAsText(f);
+      ev.target.value = "";
+    }
+
+    function restoreSampleData() {
+      state = createSampleData();
+      saveState();
+      showToast("Data contoh lengkap (mahasiswa, RPL, kasus) dimuat ulang");
+    }
+
+    function resetAllData() {
+      if (!confirm("Kosongkan semua data yang tersimpan?")) return;
+      state = {
+        counselorConfig: { name: "Konselor / Dosen BK", wa: "6281234567890" },
+        studentProfile: { name: "", wa: "", className: "", goal: "" },
+        riasecResult: null,
+        studentDirectory: [],
+        rplList: [],
+        cases: []
+      };
+      saveState();
+      showToast("Semua data dikosongkan");
+    }
+
+    function renderAll() {
+      const sp = state.studentProfile;
+      const cc = state.counselorConfig;
+
+      document.getElementById("cfgCounselorName").value = cc.name;
+      document.getElementById("cfgCounselorWa").value = cc.wa;
+      document.getElementById("setCName").value = cc.name;
+      document.getElementById("setCWa").value = cc.wa;
+
+      document.getElementById("stName").value = sp.name;
+      document.getElementById("stWa").value = sp.wa;
+      document.getElementById("stClass").value = sp.className;
+      document.getElementById("stGoal").value = sp.goal;
+
+      // Student KPIs
+      document.getElementById("sKpiRiasec").textContent = state.riasecResult ? state.riasecResult.code3 : "-";
+      document.getElementById("sKpiSent").textContent = state.cases.length;
+      document.getElementById("sKpiBooking").textContent = state.cases.length;
+      document.getElementById("sKpiCounselor").textContent = cc.name.split(" ")[0] || "Aktif";
+
+      // Student RIASEC summary
+      const rBox = document.getElementById("sRiasecSummary");
+      if (state.riasecResult) {
+        const info = RIASEC_INFO[state.riasecResult.topCode] || RIASEC_INFO.I;
+        rBox.innerHTML = `
+          <div class="item-card">
+            <div class="item-head">
+              <strong>Kode RIASEC: ${state.riasecResult.code3}</strong>
+              <span class="badge b-emerald">${state.riasecResult.topName}</span>
+            </div>
+            <div style="font-size:0.82rem; color:var(--text-sub);">Jurusan: ${info.majors} • Bakat/Kegiatan: ${info.clubs}</div>
+          </div>
+        `;
+      } else {
+        rBox.innerHTML = "";
+      }
+
+      // Student submissions list
+      const sList = document.getElementById("studentSubmissionsList");
+      sList.innerHTML = state.cases.length
+        ? state.cases.map(c => `
+          <div class="item-card">
+            <div class="item-head">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <span class="badge b-violet">${c.service}</span>
+                <span class="badge b-cyan">${c.category}</span>
+                <span class="badge b-emerald">${c.status}</span>
+              </div>
+              <span style="font-size:0.75rem; color:var(--text-dim);">${c.createdAt}</span>
+            </div>
+            <div style="font-size:0.85rem;">${c.story}</div>
+            ${c.counselorNote ? `<div style="font-size:0.81rem; color:#7dd3fc; background:rgba(56,189,248,0.1); padding:8px 10px; border-radius:10px;"><strong>Catatan Konselor:</strong> ${c.counselorNote}</div>` : ""}
+          </div>
+        `).join("")
+        : `<div class="item-card"><span class="card-sub">Belum ada kiriman yang tercatat.</span></div>`;
+
+      // Counselor KPIs
+      document.getElementById("cKpiTotal").textContent = state.cases.length;
+      document.getElementById("cKpiPending").textContent = state.cases.filter(c => c.status === "Menunggu").length;
+      document.getElementById("cKpiStudents").textContent = state.studentDirectory.length;
+
+      renderCounselorCases();
+      renderRplSection();
+      renderCareerDirectory();
+
+      // Counselor Student Directory
+      const ov = document.getElementById("counselorStudentOverview");
+      ov.innerHTML = state.studentDirectory.length
+        ? state.studentDirectory.map(st => {
+          const waMsg = `Halo ${st.name}, saya ${cc.name} dari layanan BK.`;
+          const waBtn = st.wa
+            ? `<a class="btn btn-wa" style="padding:6px 11px; font-size:0.76rem;" href="${buildWaUrl(st.wa, waMsg)}" target="_blank" rel="noopener">💬 Chat WA (${st.wa})</a>`
+            : `<span class="badge b-amber">No. WA Belum Ada</span>`;
+          return `
+            <div class="item-card">
+              <div class="item-head">
+                <div>
+                  <strong>${st.name}</strong>
+                  <span style="font-size:0.8rem; color:var(--text-sub);"> • ${st.idInfo || "-"}</span>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  ${waBtn}
+                  <button class="btn btn-danger" style="padding:6px 9px; font-size:0.72rem;" onclick="deleteStudentEntry(${st.id})">Hapus</button>
+                </div>
+              </div>
+              <div style="font-size:0.83rem; color:#6ee7b7;"><strong>RIASEC & Minat Bakat:</strong> ${st.riasec || "-"}</div>
+              <div style="font-size:0.82rem; color:var(--text-sub);">${st.note || ""}</div>
+            </div>
+          `;
+        }).join("")
+        : `<div class="item-card"><span class="card-sub">Belum ada data mahasiswa/siswa.</span></div>`;
+
+      refreshWaLinks();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderStudentQuiz();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
